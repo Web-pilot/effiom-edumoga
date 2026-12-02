@@ -21,6 +21,10 @@ use App\Http\Controllers\Admin\ClanController;
 use App\Http\Controllers\Admin\FamilyController;
 
 // Public homepage
+Route::get('/test-deployment', function () {
+    return 'Effiom Edumoga Laravel is working!';
+});
+
 Route::get('/', [PublicHomeController::class, 'index'])
     ->name('public.home');
 
