@@ -45,6 +45,7 @@ RUN printf '%s\n' \
 # Copy Laravel application
 COPY . .
 
+    
 # Install PHP dependencies
 RUN composer install --no-dev --no-interaction \
     --prefer-dist --optimize-autoloader
@@ -53,7 +54,8 @@ RUN composer install --no-dev --no-interaction \
 RUN npm install && npm run build
 
 # Set Laravel permissions
-RUN chown -R www-data:www-data storage bootstrap/cache
+RUN touch storage/logs/laravel.log \
+    && chown -R www-data:www-data storage bootstrap/cache
 
 # Render web service port
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
