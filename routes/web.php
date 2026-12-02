@@ -25,6 +25,15 @@ Route::get('/test-deployment', function () {
     return 'Effiom Edumoga Laravel is working!';
 });
 
+Route::get('/laravel-test', function () {
+    return response()->json([
+        'laravel' => app()->version(),
+        'environment' => app()->environment(),
+        'app_key_set' => !empty(config('app.key')),
+        'database' => config('database.default'),
+    ]);
+});
+
 Route::get('/', [PublicHomeController::class, 'index'])
     ->name('public.home');
 
