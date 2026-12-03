@@ -5,6 +5,12 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+file_put_contents(
+    '/tmp/laravel-debug.log',
+    "Laravel index.php was executed\n",
+    FILE_APPEND
+);
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;
@@ -18,3 +24,9 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $app->handleRequest(Request::capture());
+
+file_put_contents(
+    '/tmp/laravel-debug.log',
+    "Laravel is handling the request\n",
+    FILE_APPEND
+);

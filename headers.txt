@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 08:07:49 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+cf-cache-status: DYNAMIC
+rndr-id: 19adf489-d400-4def
+Server: cloudflare
+vary: Accept-Encoding
+x-powered-by: PHP/8.4.28
+x-render-origin-server: Apache/2.4.71 (Debian)
+CF-RAY: a64114731eb4fea2-AMS
+alt-svc: h3=":443"; ma=86400
+

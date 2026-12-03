@@ -25,6 +25,11 @@ Route::get('/test-deployment', function () {
     return 'Effiom Edumoga Laravel is working!';
 });
 
+Route::get('/simple-test', function () {
+    return response('Laravel HTTP routing works!', 200)
+        ->header('Content-Type', 'text/plain');
+});
+
 Route::get('/laravel-test', function () {
     return response()->json([
         'laravel' => app()->version(),
