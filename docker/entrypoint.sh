@@ -10,7 +10,7 @@ echo "Render PORT: ${PORT}"
 echo "PHP Version: $(php -v | head -n 1)"
 echo "======================================"
 
-# Verify important Laravel files
+# Verify required Laravel files
 for file in \
     /var/www/html/public/index.php \
     /var/www/html/vendor/autoload.php \
@@ -30,18 +30,16 @@ sed -i "s/^Listen .*/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:.*>/<VirtualHost *:${PORT}>/" \
     /etc/apache2/sites-available/000-default.conf
 
-# Display Laravel startup diagnostics
+# Confirm Laravel can bootstrap
 echo "Checking Laravel application..."
-
-if php artisan --version; then
-    echo "Laravel application bootstrap successful."
-else
-    echo "ERROR: Laravel Artisan bootstrap failed."
-fi
+php artisan --version
 
 # Create public storage link
-php artisan storage:link || echo "Storage link creation failed."
+php artisan storage:link || true
 
-echo "Starting Apache..."
+# Set correct permissions
+chown -R www-data:www-data storage bootstrap/cache
+
+echo "Starting Apache on port ${PORT}..."
 
 exec apache2-foreground
