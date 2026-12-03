@@ -34,6 +34,9 @@ sed -i "s/<VirtualHost \*:.*>/<VirtualHost *:${PORT}>/" \
 echo "Checking Laravel application..."
 php artisan --version
 
+echo "Checking production migration status..."
+php artisan migrate:status
+
 # Create public storage link
 php artisan storage:link || true
 
